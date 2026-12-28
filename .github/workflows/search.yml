@@ -1,0 +1,21 @@
+name: Threads search (read-only)
+on:
+  workflow_dispatch:
+    inputs:
+      queries:
+        description: "слова через |"
+        required: false
+        default: "amoCRM|CRM|отдел продаж|менеджеры по продажам|заявки теряются"
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python search.py
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          ENC_KEY: ${{ secrets.ENC_KEY }}
+          QUERIES: ${{ github.event.inputs.queries }}
